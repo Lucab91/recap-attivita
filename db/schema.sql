@@ -1,0 +1,26 @@
+SET NAMES utf8mb4;
+CREATE TABLE activity_types (
+  id TINYINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(40) NOT NULL UNIQUE,
+  color CHAR(7) NOT NULL,
+  unit VARCHAR(10) NULL,
+  sort_order TINYINT UNSIGNED NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE activities (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  activity_date DATE NOT NULL,
+  type_id TINYINT UNSIGNED NOT NULL,
+  amount DECIMAL(7,2) NULL COMMENT 'km, oppure vasche per il nuoto',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_date (activity_date),
+  FOREIGN KEY (type_id) REFERENCES activity_types(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE targets (
+  target_year SMALLINT UNSIGNED NOT NULL,
+  type_id TINYINT UNSIGNED NOT NULL,
+  target DECIMAL(7,2) NOT NULL,
+  PRIMARY KEY (target_year, type_id),
+  FOREIGN KEY (type_id) REFERENCES activity_types(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^\.ftp-deploy">
+  Require all denied
+</FilesMatch>
